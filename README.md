@@ -6,7 +6,7 @@
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.6-blue)](https://www.typescriptlang.org/)
-[![Tests](https://img.shields.io/badge/tests-passing-brightgreen)](https://github.com/nff747/hyper-hnsw-core)
+[![Tests](https://img.shields.io/badge/tests-passing-brightgreen)](https://github.com/n1khy/hyper-hnsw-core)
 
 ```
                  Layer 2: [ Entry Point ] -------------------> [ Node 42 ]
@@ -81,8 +81,8 @@ npm run benchmark
 
 ## 📜 License
 
-Apache 2.0 © [nff747](https://github.com/nff747)
+Apache 2.0 © [n1khy](https://github.com/n1khy)
 
 ---
 
-*A component of the [Lunar Paradox](https://lunarparadox.com) applied systems & graphics laboratory. Engineered by nff747.*
+*A component of the [Lunar Paradox](https://lunarparadox.com) applied systems & graphics laboratory. Engineered by n1khy.*
