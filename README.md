@@ -1,88 +1,61 @@
-# ⚡ HyperHNSW Core
+# HyperHNSW Core
 
-[![Lunar Paradox](https://img.shields.io/badge/Organization-Lunar_Paradox-0a0e1a?style=for-the-badge&logo=probot&logoColor=d7b886)](https://lunarparadox.com)
-
-> **High-Performance Hierarchical Navigable Small World (HNSW) Vector Graph Indexing Engine** with SIMD Loop Unrolling, SQ8 Quantization, and Zero-Copy Binary Serialization.
+Hierarchical Navigable Small World (HNSW) approximate nearest neighbor vector index in TypeScript, with distance kernels, scalar/product/binary quantization, filtered search, diagnostics, and binary serialization.
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.6-blue)](https://www.typescriptlang.org/)
-[![Tests](https://img.shields.io/badge/tests-passing-brightgreen)](https://github.com/n1khy/hyper-hnsw-core)
 
-```
-                 Layer 2: [ Entry Point ] -------------------> [ Node 42 ]
-                               |                                    |
-                 Layer 1: [ Node 10 ] ------> [ Node 23 ] ------> [ Node 42 ]
-                               |                 |                  |
-Dense Graph ->   Layer 0: [ Node 0 ] -> [ Node 10 ] -> [ Node 23 ] -> [ Node 42 ]
-```
-
----
-
-## 🚀 Key Architectural Features
-
-- **⚡ Sub-Millisecond Search**: Probabilistic multi-layer skip-graph achieving >98% Recall@10 with sub-millisecond query latencies.
-- **🏎️ SIMD Loop Unrolling**: 4-wide loop unrolled Euclidean (L2) and Inner Product kernels tuned for V8 JIT register vectorization.
-- **📦 Scalar Quantization (SQ8)**: Dynamic range calibration compressing 32-bit floats into 8-bit unsigned integers with asymmetric distance estimation (4x RAM reduction).
-- **🔒 Zero-Allocation Visited Tracking**: Version-tagged visited array providing $O(1)$ state clearing across high-frequency beam search traversals without garbage collection spikes.
-- **💾 Zero-Copy Serialization**: High-density binary persistence format with magic headers, metadata arrays, and adjacency layout.
-- **🎯 Metadata Predicate Filtering**: Filtered k-NN nearest-neighbor extraction directly during graph traversal without post-filtering recall degradation.
-
----
-
-## 📦 Quick Start
-
-### Installation
+## Install
 
 ```bash
 npm install hyper-hnsw-core
 ```
 
-### Basic Index & Query
+## Usage
 
 ```typescript
 import { HyperHNSW } from 'hyper-hnsw-core';
 
-// 1. Initialize Index
 const index = new HyperHNSW({
   dimensions: 128,
   metric: 'squared-euclidean',
   M: 16,
   efConstruction: 64,
-  efSearch: 32
+  efSearch: 32,
 });
 
-// 2. Insert Vectors
-const vectorA = new Float32Array(128).fill(0.5);
-index.insert(1, vectorA);
+const vector = new Float32Array(128).fill(0.5);
+index.insert(1, vector);
 
-// 3. Approximate Nearest Neighbor Search
-const results = index.search(vectorA, 10);
-console.log(results);
-// [ { id: 1, distance: 0, score: 1.0 } ]
+const results = index.search(vector, 10);
+// [{ id: 1, distance: 0, score: 1 }]
+
+index.delete(1);
 ```
 
----
+Supported `metric` values: `'euclidean' | 'l2' | 'squared-euclidean' | 'dot' | 'cosine' | 'manhattan' | 'chebyshev'`.
 
-## 📊 Benchmark
+## Exported Modules
 
-Run the automated Recall@10 suite:
+All exports are re-exported from `src/index.ts`:
+
+- **Core:** `HyperHNSW`, insert, delete, greedy/beam search, heuristic, batch, range search, vector normalization
+- **Distance:** Euclidean, squared Euclidean, cosine, dot product, Manhattan, Chebyshev, Hamming, unrolled kernels
+- **Quantization:** SQ8 (`sq8`), 4-bit scalar (`scalar-4bit`), binary, product (`product-quant`), residual (`residual-quant`), asymmetric distance
+- **Graph & Heap:** `GraphLayer`, `HNSWNode`, `ProbabilisticLevelGenerator`, `FastVisitedSet`, pruning, bidirectional edges, min/max heaps, bounded queue
+- **Search & Filter:** predicate filter, bitmap filter, beam search, hybrid reranker, dynamic `ef`
+- **Index & Mutation:** entry-point manager, layer cloner, IVF coarse clustering, parallel insert, compaction
+- **Storage:** binary format & serializer, mmap format, checksum guard
+- **Diagnostics & Metrics:** health, stats, graph metrics, recall evaluation
+- **Utils:** validation, seeded random generation, fast math helpers
+
+## Development
 
 ```bash
-npm run benchmark
+npm run build   # Compile TypeScript to dist/
+npm test        # Run Vitest suite (tests/**/*.test.ts)
+npm run bench   # Run Recall@10 benchmark via dist/bin/cli.js
 ```
 
-| Vectors | Dimensions | Metric | Recall@10 | QPS | Latency (p99) |
-|---|---|---|---|---|---|
-| 1,000 | 128 | Euclidean | **99.2%** | 14,200 | 0.08 ms |
-| 10,000 | 256 | Cosine | **98.4%** | 8,900 | 0.12 ms |
-| 50,000 | 384 | SQ8 Asym | **95.8%** | 6,500 | 0.19 ms |
+## License
 
----
-
-## 📜 License
-
-Apache 2.0 © [n1khy](https://github.com/n1khy)
-
----
-
-*A component of the [Lunar Paradox](https://lunarparadox.com) applied systems & graphics laboratory. Engineered by n1khy.*
+Apache License 2.0 © [n1khy](https://github.com/n1khy). See [LICENSE](LICENSE) and [NOTICE](NOTICE).

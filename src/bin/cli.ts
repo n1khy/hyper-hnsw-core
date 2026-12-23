@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-import { HyperHNSW } from '../core/hnsw.js';
 import { runRecallBenchmark } from '../bench/benchmark.js';
+
+declare const process: { readonly argv: readonly string[] };
 
 console.log('⚡ HyperHNSW Core - High-Performance Vector Graph Indexing Engine');
 console.log('------------------------------------------------------------');
