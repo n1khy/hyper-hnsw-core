@@ -1,6 +1,0 @@
-services:
-  hyper-hnsw-core:
-    build: .
-    container_name: hyper-hnsw-core-dev
-    volumes:
-      - .:/app

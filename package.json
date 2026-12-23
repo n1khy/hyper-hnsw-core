@@ -8,7 +8,7 @@
   "scripts": {
     "build": "tsc",
     "test": "vitest run",
-    "bench": "node --expose-gc dist/bench/index.js"
+    "bench": "node dist/bin/cli.js bench"
   },
   "keywords": [
     "hnsw",
