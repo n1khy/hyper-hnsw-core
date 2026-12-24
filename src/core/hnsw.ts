@@ -59,6 +59,11 @@ export class HyperHNSW {
     return markDeleted(this, id);
   }
 
+  public has(id: VectorId): boolean {
+    const node = this.nodes.get(id);
+    return node !== undefined && !node.isDeleted;
+  }
+
   public search(query: Vector, k: number, options?: QueryOptions): SearchResult[] {
     assertDimension(query, this.dimensions);
     assertFiniteVector(query);

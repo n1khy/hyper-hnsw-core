@@ -11,6 +11,7 @@ export function markDeleted(index: HyperHNSW, id: VectorId): boolean {
   // If deleted node was entry point, elect new entry point
   if (index.entryPointId === id) {
     index.entryPointId = null;
+    index.maxLevel = -1;
     let highestLevel = -1;
     for (const [nId, n] of index.nodes) {
       if (!n.isDeleted && n.level > highestLevel) {
