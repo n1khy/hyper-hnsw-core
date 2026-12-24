@@ -9,9 +9,19 @@ export function assertDimension(vec: Vector, expectedDim: number): void {
   }
 }
 
+export function assertFiniteVector(vec: Vector): void {
+  for (let i = 0; i < vec.length; i++) {
+    const val = vec[i];
+    if (!Number.isFinite(val)) {
+      throw new ValueError(`Invalid float value at index ${i}: ${val}`);
+    }
+  }
+}
+
 export function sanitizeVector(data: number[] | Float32Array, expectedDim: number): Float32Array {
   if (data instanceof Float32Array) {
     assertDimension(data, expectedDim);
+    assertFiniteVector(data);
     return data;
   }
   if (!Array.isArray(data)) {
