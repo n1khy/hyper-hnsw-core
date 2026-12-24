@@ -62,9 +62,9 @@ Apache License 2.0 © [n1khy](https://github.com/n1khy). See [LICENSE](LICENSE) 
 
 ---
 
-### Live Paper & Demo
+### Why this exists (Research Notes)
 
-Read the full technical write-up on [Lunar Paradox Labs — Sub-Millisecond Vector Search in Browser RAM](https://labs.lunarparadox.com/hyper-hnsw-core).
+Finding the closest match among thousands of vectors by checking every single one is like reading a whole dictionary from page one to find the word "orange." A layered graph lets you take big highway jumps first and street-level steps only at the end. These notes cover the two tricks that keep it fast inside tight browser RAM: shrinking floats down to 8-bit integers and tracking visited nodes with a zero-allocation stamp array.
 
-- Studio: [lunarparadox.com](https://lunarparadox.com/)
-- Free browser tools: [products.lunarparadox.com](https://products.lunarparadox.com/)
+→ [Read the HNSW Vector Search write-up on Lunar Paradox Labs](https://labs.lunarparadox.com/hyper-hnsw-core)  
+More write-ups: [labs.lunarparadox.com](https://labs.lunarparadox.com/) · Free browser tools: [products.lunarparadox.com](https://products.lunarparadox.com/)
