@@ -7,7 +7,7 @@ import { FastVisitedSet } from '../graph/visited-set.js';
 import { insertVector } from './insert.js';
 import { markDeleted } from './delete.js';
 import { searchLayerGreedy, searchLayerBeam } from './search.js';
-import { assertDimension } from '../utils/validation.js';
+import { assertDimension, assertFiniteVector } from '../utils/validation.js';
 
 export class HyperHNSW {
   public readonly dimensions: number;
@@ -26,6 +26,9 @@ export class HyperHNSW {
   public readonly visitedSet = new FastVisitedSet();
 
   constructor(config: HNSWConfig) {
+    if (!Number.isInteger(config.dimensions) || config.dimensions <= 0) {
+      throw new RangeError(`dimensions must be a positive integer, got ${config.dimensions}`);
+    }
     this.dimensions = config.dimensions;
     this.M = config.M ?? 16;
     this.M0 = 2 * this.M;
@@ -48,6 +51,7 @@ export class HyperHNSW {
 
   public insert(id: VectorId, vector: Vector): void {
     assertDimension(vector, this.dimensions);
+    assertFiniteVector(vector);
     insertVector(this, id, vector);
   }
 
@@ -57,7 +61,8 @@ export class HyperHNSW {
 
   public search(query: Vector, k: number, options?: QueryOptions): SearchResult[] {
     assertDimension(query, this.dimensions);
-    if (this.entryPointId === null || this.count === 0) {
+    assertFiniteVector(query);
+    if (!Number.isFinite(k) || k <= 0 || this.entryPointId === null || this.count === 0) {
       return [];
     }
 
