@@ -59,3 +59,12 @@ npm run bench   # Run Recall@10 benchmark via dist/bin/cli.js
 ## License
 
 Apache License 2.0 © [n1khy](https://github.com/n1khy). See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+---
+
+### Live Paper & Demo
+
+Read the full technical write-up on [Lunar Paradox Labs — Sub-Millisecond Vector Search in Browser RAM](https://labs.lunarparadox.com/hyper-hnsw-core).
+
+- Studio: [lunarparadox.com](https://lunarparadox.com/)
+- Free browser tools: [products.lunarparadox.com](https://products.lunarparadox.com/)
